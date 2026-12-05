@@ -31,7 +31,7 @@ export default function HomePage() {
     <div className="pt-[calc(1rem+var(--safe-top))]">
       <header className="mb-5 flex items-center justify-between px-4">
         <div className="flex items-center gap-3">
-          <Image src="/icons/icon-96.png" alt="Veylune" width={36} height={36} className="rounded-lg" priority />
+          <Image src="/icons/icon-96.png" alt="Persona-Music" width={36} height={36} className="rounded-lg" priority />
           <h1 className="text-2xl font-bold">{greeting()}</h1>
         </div>
         <Link href="/settings" aria-label="Pengaturan" className="rounded-full p-2.5 active:bg-surface"><Settings className="h-6 w-6" /></Link>
@@ -59,7 +59,7 @@ export default function HomePage() {
         load={(s) => (seedId ? getSuggestions(seedId, quality, s).catch(() => searchSongs(Q.mix, 0, quality, s).then((r) => r.items)) : searchSongs(Q.mix, 0, quality, s).then((r) => r.items))}
         render={trackRow} />
 
-      <p className="px-4 pb-6 pt-2 text-center text-xs text-mute">Copyright © 2026 MkdirCup. All Rights Reserved.</p>
+      <p className="px-4 pb-6 pt-2 text-center text-xs text-mute">Dikembangkan oleh TinoXD &amp; MkdirCup</p>
     </div>
   );
 }

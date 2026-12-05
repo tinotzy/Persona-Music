@@ -1,13 +1,13 @@
 {
-  "name": "Veylune",
-  "short_name": "Veylune",
-  "description": "Streaming musik minimalis oleh MkdirCup.",
+  "name": "Persona-Music",
+  "short_name": "Persona-Music",
+  "description": "Platform streaming musik Persona-Music, dibuat oleh TinoXD & MkdirCup.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#000000",
-  "theme_color": "#000000",
+  "background_color": "#08111f",
+  "theme_color": "#08111f",
   "lang": "id",
   "categories": ["music", "entertainment"],
   "icons": [

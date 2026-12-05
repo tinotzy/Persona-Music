@@ -10,7 +10,7 @@ const ITEMS = [
   { id: "performance", label: "Performa", hint: "Mode hemat untuk perangkat ringan", Icon: Cpu },
   { id: "cache", label: "Cache", hint: "Data sementara aplikasi", Icon: Database },
   { id: "storage", label: "Penyimpanan", hint: "Pemakaian ruang dan data pustaka", Icon: HardDrive },
-  { id: "about", label: "Tentang Veylune", hint: "Versi dan pembuat", Icon: Info },
+  { id: "about", label: "Tentang Persona-Music", hint: "Versi dan pembuat", Icon: Info },
 ] as const;
 
 export default function SettingsPage() {

@@ -1,21 +1,11 @@
-# Veylune
-Aplikasi streaming musik oleh MkdirCup. Next.js 14 · React 18 · TypeScript · Tailwind · Zustand · IndexedDB · PWA.
+# Persona-Music
+Platform streaming musik responsif dengan Next.js 14, React 18, TypeScript, Tailwind CSS, Zustand, IndexedDB, dan PWA. Dibuat oleh TinoXD & MkdirCup.
 
-    npm install
-    npm run dev          # http://localhost:3000
-    npm run typecheck
-    npm run build && npm start
+```bash
+npm install
+npm run dev
+npm run typecheck
+npm run build
+```
 
-## Konfigurasi SaavnX
-Semua path endpoint ada di `lib/saavnx/config.ts`. Semua komunikasi ke SaavnX lewat `lib/saavnx/client.ts` dan
-dinormalisasi di `lib/saavnx/normalize.ts`. Request dari browser diteruskan lewat proxy `app/api/saavnx/[...path]`
-agar tidak terkena CORS. Jika SaavnX mengubah format/path, cukup ubah dua file itu.
-
-Copyright © 2026 MkdirCup. All Rights Reserved.
-
-## Status verifikasi (jujur)
-Proyek ini ditulis di sandbox tanpa akses jaringan, jadi BELUM dijalankan end-to-end:
-- Belum diuji: `npm install`, `npm run typecheck`, `npm run build`, API SaavnX asli, playback, PWA di perangkat.
-- Sudah diuji: logika normalizer/parser lirik (data sintetis) dan typecheck parsial modul `lib/` murni.
-- Path endpoint SaavnX di `lib/saavnx/config.ts` adalah dugaan berdasarkan pola API JioSaavn. Verifikasi dengan:
-  `node scripts/probe-saavnx.mjs` lalu sesuaikan `config.ts` dan `normalize.ts` bila perlu.
+Layanan musik tetap menggunakan integrasi SaavnX yang tersedia di `lib/saavnx` dengan proxy API di `app/api/saavnx`. Playback, PWA, offline cache, pustaka, dan preferensi mempertahankan penyimpanan lokal yang ada.

@@ -4,7 +4,7 @@ export const SECTIONS = {
   performance: { title: "Performa" },
   cache: { title: "Cache" },
   storage: { title: "Penyimpanan" },
-  about: { title: "Tentang Veylune" },
+  about: { title: "Tentang Persona-Music" },
 } as const;
 export type SectionId = keyof typeof SECTIONS;
 export const APP_VERSION = "1.0.0";

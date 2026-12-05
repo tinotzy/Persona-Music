@@ -20,7 +20,7 @@ function Appearance() {
   return (
     <>
       <Group title="Tema">
-        <SettingRow title="Warna latar" hint="Veylune selalu hitam-putih. Pilih kedalaman permukaan kartu."
+        <SettingRow title="Warna latar" hint="Persona-Music selalu hitam-putih. Pilih kedalaman permukaan kartu."
           control={<Segmented<ThemeName> label="Tema" value={theme} onChange={(v) => set("theme", v)} options={[{ id: "charcoal", label: "Charcoal" }, { id: "black", label: "Hitam pekat" }]} />} />
       </Group>
       <Group title="Gerakan">
@@ -141,19 +141,19 @@ function About() {
   return (
     <>
       <div className="flex flex-col items-center px-6 pb-6 pt-4 text-center">
-        <Image src="/icons/icon-192.png" alt="Logo Veylune" width={96} height={96} className="rounded-3xl" priority />
-        <h2 className="mt-4 text-2xl font-bold">Veylune</h2>
-        <p className="text-sm text-mute">Streaming musik minimalis</p>
+        <Image src="/icons/icon-192.png" alt="Logo Persona-Music" width={96} height={96} className="rounded-3xl" priority />
+        <h2 className="mt-4 text-2xl font-bold">Persona-Music</h2>
+        <p className="text-sm text-mute">Musik untuk suasana dan ceritamu</p>
       </div>
       <Group>
         <SettingRow title="Versi" control={<span className="text-soft">{APP_VERSION}</span>} />
-        <SettingRow title="Dikembangkan oleh" control={<span className="text-soft">MkdirCup</span>} />
+        <SettingRow title="Dikembangkan oleh" control={<span className="text-soft">TinoXD &amp; MkdirCup</span>} />
         <SettingRow title="Sumber musik" control={<span className="text-soft">SaavnX</span>} />
       </Group>
       <p className="px-6 text-center text-xs leading-relaxed text-mute">
         Pemutaran di latar belakang dan kontrol layar kunci bergantung pada dukungan browser dan sistem operasi perangkat Anda.
       </p>
-      <p className="px-6 pt-4 text-center text-xs text-mute">Copyright © 2026 MkdirCup. All Rights Reserved.</p>
+      <p className="px-6 pt-4 text-center text-xs text-mute">Dibuat dengan cermat oleh TinoXD &amp; MkdirCup.</p>
     </>
   );
 }

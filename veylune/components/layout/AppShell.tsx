@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
 import { WifiOff } from "lucide-react";
 import { BottomNav, NAV_HEIGHT } from "./BottomNav";
+import { SideNav } from "./SideNav";
 import { MiniPlayer } from "@/components/player/MiniPlayer";
 import { TrackMenu } from "@/components/TrackMenu";
 import { Toast } from "@/components/ui/Toast";
@@ -55,7 +56,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <WifiOff className="h-3.5 w-3.5" /> Anda sedang offline
         </div>
       )}
-      <main className="mx-auto min-h-[100dvh] max-w-2xl" style={{ paddingBottom: padBottom }}>{children}</main>
+      <SideNav />
+      <main className="shell-main" style={{ paddingBottom: padBottom }}>{children}</main>
       {showMini && <MiniPlayer bottom={miniBottom} />}
       {!inSettings && <BottomNav />}
       <NowPlaying />

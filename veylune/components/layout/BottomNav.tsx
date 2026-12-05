@@ -14,7 +14,7 @@ export const NAV_HEIGHT = 56;
 export function BottomNav() {
   const path = usePathname();
   return (
-    <nav aria-label="Navigasi utama" className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-black pb-[var(--safe-bottom)]">
+    <nav aria-label="Navigasi utama" className="bottom-nav fixed inset-x-0 bottom-0 z-50 border-t border-line bg-black pb-[var(--safe-bottom)]">
       <ul className="mx-auto flex max-w-2xl" style={{ height: NAV_HEIGHT }}>
         {ITEMS.map(({ href, label, Icon }) => {
           const active = href === "/" ? path === "/" : path.startsWith(href);
