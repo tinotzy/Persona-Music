@@ -8,6 +8,7 @@ import { SideNav } from "./SideNav";
 import { MiniPlayer } from "@/components/player/MiniPlayer";
 import { TrackMenu } from "@/components/TrackMenu";
 import { Toast } from "@/components/ui/Toast";
+import { AmbientBubbles } from "@/components/ui/AmbientBubbles";
 import { useOnline } from "@/hooks/useOnline";
 import { initPlayer, usePlayer } from "@/stores/playerStore";
 import { useLibrary } from "@/stores/libraryStore";
@@ -56,6 +57,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <WifiOff className="h-3.5 w-3.5" /> Anda sedang offline
         </div>
       )}
+      <AmbientBubbles />
       <SideNav />
       <main className="shell-main" style={{ paddingBottom: padBottom }}>{children}</main>
       {showMini && <MiniPlayer bottom={miniBottom} />}
