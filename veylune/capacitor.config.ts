@@ -10,9 +10,6 @@ const config: CapacitorConfig = {
     cleartext: false,
     allowNavigation: ['*.vercel.app'],
   },
-  ios: {
-    contentInset: 'automatic',
-  },
   android: {
     allowMixedContent: false,
   },
