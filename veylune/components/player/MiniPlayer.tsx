@@ -33,7 +33,7 @@ export function MiniPlayer({ bottom }: { bottom: string }) {
   };
 
   return (
-    <div className="player-dock fixed inset-x-0 z-40 px-2" style={{ bottom: "calc(var(--safe-bottom) + 10px)" }}>
+    <div className="player-dock fixed inset-x-0 z-40 px-2" style={{ bottom }}>
       <div
         className="relative flex items-center gap-3 rounded-2xl border border-line bg-surface p-2 pr-3"
         onTouchStart={(e) => { start.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }; }}

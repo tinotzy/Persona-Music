@@ -61,9 +61,9 @@ function SearchInner() {
   }, [query, run]);
 
   return (
-    <div className="pt-[calc(1rem+var(--safe-top))]">
-      <div className="sticky top-[var(--safe-top)] z-30 bg-black px-4 pb-3 pt-1">
-        <div className="flex items-center gap-3 rounded-2xl bg-raised px-4">
+    <div className="search-page">
+      <div className="search-toolbar">
+        <div className="search-field">
           <SearchIcon className="h-5 w-5 shrink-0 text-mute" aria-hidden />
           <input
             value={input} onChange={(e) => setInput(e.target.value)} type="search" inputMode="search" enterKeyHint="search"
@@ -74,6 +74,7 @@ function SearchInner() {
         </div>
       </div>
 
+      <div className="search-results">
       {query.length < 2 && !loading && (
         <EmptyState icon={<SearchIcon className="h-9 w-9" />} title="Cari musik" hint="Ketik judul lagu atau nama artis. Minimal 2 huruf." />
       )}
@@ -96,6 +97,7 @@ function SearchInner() {
           )}
         </>
       )}
+      </div>
     </div>
   );
 }

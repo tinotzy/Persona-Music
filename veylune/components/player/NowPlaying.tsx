@@ -45,7 +45,7 @@ export default function NowPlaying() {
       )}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/30 via-black/60 to-black" />
 
-      <header className="relative flex items-center justify-between px-3 pb-2 pt-[calc(0.5rem+var(--safe-top))]">
+      <header className="player-sheet-header relative flex items-center justify-between px-3 pb-2 pt-[calc(0.5rem+var(--safe-top))]">
         <button onClick={close} aria-label="Tutup pemutar" className="rounded-full p-2.5 active:bg-white/10"><ChevronDown className="h-7 w-7" /></button>
         <div className="flex rounded-pill bg-white/10 p-1 text-sm" role="tablist">
           {(["player", "lyrics", "queue"] as const).map((v) => (
@@ -59,8 +59,8 @@ export default function NowPlaying() {
       </header>
 
       {view === "player" && (
-        <div className="relative flex flex-1 flex-col justify-between px-7 pb-[calc(1.5rem+var(--safe-bottom))] pt-2">
-          <div className="flex flex-1 items-center justify-center py-2">
+        <div className="now-playing-controls relative flex min-h-0 flex-1 flex-col justify-between px-7 pb-[calc(1.5rem+var(--safe-bottom))] pt-2">
+          <div className="player-artwork-wrap flex flex-1 items-center justify-center py-2">
             <Artwork src={track.artwork} alt={track.title} priority rounded="rounded-3xl" className="aspect-square w-full max-w-[min(100%,52dvh)]" />
           </div>
           <div>
