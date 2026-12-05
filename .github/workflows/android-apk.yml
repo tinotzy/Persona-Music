@@ -1,0 +1,60 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: veylune/package-lock.json
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install web dependencies and sync Android shell
+        working-directory: veylune
+        run: |
+          npm ci
+          npx cap sync android
+
+      - name: Build installable debug APK
+        working-directory: veylune/android
+        run: ./gradlew assembleDebug
+
+      - name: Publish APK as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: persona-music-android-apk
+          path: veylune/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish APK release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APK_PATH: veylune/android/app/build/outputs/apk/debug/app-debug.apk
+          RELEASE_TAG: persona-music-android-v1.0.${{ github.run_number }}
+        run: |
+          gh release create "$RELEASE_TAG" "$APK_PATH" \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "Persona-Music Android APK ${{ github.run_number }}" \
+            --notes "Installable debug-signed Android APK built from commit $GITHUB_SHA. This is for direct installation/testing, not a Play Store production-signed release."
