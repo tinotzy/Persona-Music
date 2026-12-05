@@ -49,11 +49,11 @@ export default function NowPlaying() {
       </div>
 
       <header className="player-sheet-header relative flex items-center justify-between px-3 pb-2 pt-[calc(0.5rem+var(--safe-top))]">
-        <button onClick={close} aria-label="Tutup pemutar" className="rounded-full p-2.5 active:bg-white/10"><ChevronDown className="h-7 w-7" /></button>
-        <div className="flex rounded-pill bg-white/10 p-1 text-sm" role="tablist">
+        <button onClick={close} aria-label="Tutup pemutar" className="player-glass-control rounded-full p-2.5 active:bg-white/10"><ChevronDown className="h-7 w-7" /></button>
+        <div className="player-glass flex rounded-pill p-1 text-sm" role="tablist">
           {(["player", "lyrics", "queue"] as const).map((v) => (
             <button key={v} role="tab" aria-selected={view === v} onClick={() => setView(v)}
-              className={`rounded-pill px-4 py-1.5 font-medium ${view === v ? "bg-white text-black" : "text-soft"}`}>
+              className={`rounded-pill px-4 py-1.5 font-medium ${view === v ? "player-glass-active bg-white text-black" : "text-soft"}`}>
               {v === "player" ? "Lagu" : v === "lyrics" ? "Lirik" : "Antrean"}
             </button>
           ))}
@@ -72,7 +72,7 @@ export default function NowPlaying() {
                 <h1 className="truncate text-2xl font-bold">{track.title}</h1>
                 <p className="truncate text-base text-soft">{track.artist}</p>
               </div>
-              <button onClick={() => void useLibrary.getState().toggleFavorite(track)} aria-label={fav ? "Hapus dari favorit" : "Tambah ke favorit"} aria-pressed={fav} className="rounded-full p-2.5 active:scale-90">
+              <button onClick={() => void useLibrary.getState().toggleFavorite(track)} aria-label={fav ? "Hapus dari favorit" : "Tambah ke favorit"} aria-pressed={fav} className="player-glass-control rounded-full p-2.5 active:scale-90">
                 <Heart className={`h-7 w-7 ${fav ? "fill-white" : ""}`} />
               </button>
             </div>
@@ -85,13 +85,13 @@ export default function NowPlaying() {
             <SeekBar />
             <div className="mt-1"><Controls /></div>
             <div className="mt-4 flex items-center gap-3">
-              <button onClick={() => setVolume(volume > 0 ? 0 : 1)} aria-label={volume > 0 ? "Bisukan" : "Aktifkan suara"} className="text-soft">
+              <button onClick={() => setVolume(volume > 0 ? 0 : 1)} aria-label={volume > 0 ? "Bisukan" : "Aktifkan suara"} className="player-glass-control text-soft">
                 {volume > 0 ? <Volume2 className="h-5 w-5" /> : <VolumeX className="h-5 w-5" />}
               </button>
               <input type="range" className="seek" min={0} max={1} step={0.01} value={volume} aria-label="Volume"
                 style={{ ["--p" as string]: `${volume * 100}%` }} onChange={(e) => setVolume(Number(e.target.value))} />
-              <button onClick={() => setView("lyrics")} aria-label="Lirik" className="text-soft"><FileText className="h-5 w-5" /></button>
-              <button onClick={() => setView("queue")} aria-label="Antrean" className="text-soft"><ListMusic className="h-5 w-5" /></button>
+              <button onClick={() => setView("lyrics")} aria-label="Lirik" className="player-glass-control text-soft"><FileText className="h-5 w-5" /></button>
+              <button onClick={() => setView("queue")} aria-label="Antrean" className="player-glass-control text-soft"><ListMusic className="h-5 w-5" /></button>
             </div>
           </div>
         </div>
