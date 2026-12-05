@@ -64,6 +64,12 @@ function SearchInner() {
     <div className="search-page">
       <div className="search-toolbar">
         <div className="search-field">
+          <span className="search-bubbles" aria-hidden="true">
+            <i className="search-bubble bubble-one" />
+            <i className="search-bubble bubble-two" />
+            <i className="search-bubble bubble-three" />
+            <i className="search-bubble bubble-four" />
+          </span>
           <SearchIcon className="h-5 w-5 shrink-0 text-mute" aria-hidden />
           <input
             value={input} onChange={(e) => setInput(e.target.value)} type="search" inputMode="search" enterKeyHint="search"
