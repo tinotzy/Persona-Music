@@ -1,11 +1,11 @@
-/* Veylune service worker.
+/* Persona-Music service worker.
  * - Shell aplikasi & aset statis: cache.
  * - Respons API SaavnX (via /api/saavnx): network-first, fallback cache.
  * - URL audio TIDAK PERNAH di-cache (bersifat sementara).
  */
 const VERSION = "v1";
-const SHELL = `veylune-shell-${VERSION}`;
-const DATA = `veylune-data-${VERSION}`;
+const SHELL = `persona-music-shell-${VERSION}`;
+const DATA = `persona-music-data-${VERSION}`;
 const SHELL_URLS = ["/", "/search", "/library", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png"];
 
 self.addEventListener("install", (e) => {

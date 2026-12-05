@@ -13,7 +13,7 @@ export function setMetadata(track: Track) {
     ? [96, 128, 192, 256, 384, 512].map((s) => ({ src: track.artwork, sizes: `${s}x${s}`, type: "image/jpeg" }))
     : [{ src: "/icons/icon-512.png", sizes: "512x512", type: "image/png" }];
   navigator.mediaSession.metadata = new MediaMetadata({
-    title: track.title, artist: track.artist, album: track.album || "Veylune", artwork: art,
+    title: track.title, artist: track.artist, album: track.album || "Persona-Music", artwork: art,
   });
 }
 

@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Clock, Download, Heart, ListMusic, Play, Plus, Settings, Shuffle, Trash2 } from "lucide-react";
 import { TrackRow } from "@/components/TrackRow";
@@ -31,6 +31,10 @@ function PlayAll({ tracks }: { tracks: Track[] }) {
 
 export default function LibraryPage() {
   const [tab, setTab] = useState<Tab>("favorites");
+  useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get("tab");
+    if (requested === "favorites" || requested === "playlists" || requested === "saved" || requested === "history") setTab(requested);
+  }, []);
   const [naming, setNaming] = useState(false);
   const [name, setName] = useState("");
   const ready = useLibrary((s) => s.ready);
