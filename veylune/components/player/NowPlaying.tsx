@@ -37,13 +37,16 @@ export default function NowPlaying() {
   if (!open || !track) return null;
 
   return (
-    <div className="sheet-in fixed inset-0 z-[60] flex flex-col bg-black" role="dialog" aria-modal="true" aria-label="Sedang diputar">
+    <div className={`player-sheet sheet-in fixed inset-0 z-[60] flex flex-col bg-black ${status === "playing" ? "is-playing" : ""}`} role="dialog" aria-modal="true" aria-label="Sedang diputar">
       {/* Latar dinamis dari artwork — hitam-putih, tanpa blur saat mode performa rendah */}
       {track.artwork && !lowPerf && (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={track.artwork} alt="" aria-hidden className="pointer-events-none absolute inset-0 h-full w-full scale-125 object-cover opacity-30 blur-3xl grayscale" />
       )}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/30 via-black/60 to-black" />
+      <div className="player-sheet-bubbles" aria-hidden="true">
+        <i /><i /><i /><i /><i /><i />
+      </div>
 
       <header className="player-sheet-header relative flex items-center justify-between px-3 pb-2 pt-[calc(0.5rem+var(--safe-top))]">
         <button onClick={close} aria-label="Tutup pemutar" className="rounded-full p-2.5 active:bg-white/10"><ChevronDown className="h-7 w-7" /></button>
