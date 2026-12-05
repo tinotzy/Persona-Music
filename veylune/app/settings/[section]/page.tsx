@@ -6,13 +6,15 @@ import { SECTIONS, type SectionId } from "@/components/settings/meta";
 export function generateStaticParams() {
   return (Object.keys(SECTIONS) as SectionId[]).map((section) => ({ section }));
 }
-export function generateMetadata({ params }: { params: { section: string } }) {
-  const s = SECTIONS[params.section as SectionId];
+export async function generateMetadata({ params }: { params: Promise<{ section: string }> }) {
+  const { section } = await params;
+  const s = SECTIONS[section as SectionId];
   return { title: s ? s.title : "Pengaturan" };
 }
 
-export default function SettingsSectionPage({ params }: { params: { section: string } }) {
-  const id = params.section as SectionId;
+export default async function SettingsSectionPage({ params }: { params: Promise<{ section: string }> }) {
+  const { section } = await params;
+  const id = section as SectionId;
   const meta = SECTIONS[id];
   if (!meta) notFound();
   return (

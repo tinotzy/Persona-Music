@@ -4,8 +4,9 @@ import { SAAVNX_BASE } from "@/lib/saavnx/config";
 export const runtime = "nodejs";
 
 /** Proxy server-side ke SaavnX: menghindari CORS, tanpa kredensial sensitif di klien. */
-export async function GET(req: NextRequest, { params }: { params: { path: string[] } }) {
-  const path = "/" + params.path.map(encodeURIComponent).join("/");
+export async function GET(req: NextRequest, { params }: { params: Promise<{ path: string[] }> }) {
+  const { path: pathSegments } = await params;
+  const path = "/" + pathSegments.map(encodeURIComponent).join("/");
   const search = new URL(req.url).searchParams;
   search.delete("_");
   const qs = search.toString();

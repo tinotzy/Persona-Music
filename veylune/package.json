@@ -12,10 +12,13 @@
   },
   "dependencies": {
     "lucide-react": "^0.400.0",
-    "next": "14.2.15",
+    "next": "15.5.29",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "zustand": "^4.5.5"
+  },
+  "overrides": {
+    "postcss": "$postcss"
   },
   "devDependencies": {
     "@types/node": "^20.14.0",
